@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-charcoal: #121212;
+  --color-brand-violet: #8B5CF6; /* Electric Violet */
+  --color-brand-emerald: #10B981; /* Neon Emerald */
+  --color-brand-pearl: #F8FAFC;
+  --color-brand-indigo: #1E1B4B; /* Deep Indigo */
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Light Mode (Pearl) */
+    --bg-primary: var(--color-brand-pearl);
+    --bg-secondary: #ffffff;
+    --text-primary: var(--color-brand-indigo);
+    --text-secondary: #475569;
+    --accent-primary: var(--color-brand-violet);
+    --accent-secondary: var(--color-brand-emerald);
+    --border-color: #CBD5E1;
+  }
+
+  .dark {
+    /* Dark Mode (Cyber-Noir) */
+    --bg-primary: var(--color-brand-charcoal);
+    --bg-secondary: #18181b;
+    --text-primary: #F8FAFC;
+    --text-secondary: #A1A1AA;
+    --accent-primary: var(--color-brand-violet);
+    --accent-secondary: var(--color-brand-emerald);
+    --border-color: #27272A;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  /* Cyber-Noir specific text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-violet to-brand-emerald;
+  }
+
+  /* Layered Depth aesthetic */
+  .layered-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: 4px 4px 0px 0px var(--accent-primary);
+    @apply rounded-xl transition-all duration-300;
+  }
+
+  .layered-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--accent-secondary);
+  }
+
+  .layered-nav {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .layered-btn {
+    @apply px-6 py-3 font-bold rounded-lg border border-[var(--border-color)] transition-all duration-300;
+    box-shadow: 3px 3px 0px 0px var(--accent-primary);
+  }
+
+  .layered-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px 0px var(--accent-secondary);
+  }
+}
